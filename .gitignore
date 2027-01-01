@@ -1,0 +1,10 @@
+node_modules/
+build/
+test-results/
+
+# Local agent files
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+.codex/
