@@ -54,6 +54,10 @@ test('watch page keeps the player, the text below it and the autoplay cancel but
   await expectVisible(await open('/watch'), ['player', 'description and comments', 'cancel autoplay']);
 });
 
+test('narrow watch page also hides sidebar contents that moved below the video', async () => {
+  await expectVisible(await open('/watch-narrow'), ['player', 'description and comments']);
+});
+
 test('each popup switch restores its own part in open tabs, and is remembered', async () => {
   const [home, watch, popup] = [await open('/'), await open('/watch'), await openPopup(context)];
   const base = { home: await visible(home), watch: await visible(watch) };

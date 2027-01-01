@@ -12,8 +12,9 @@ const count = (page, selector) => page.locator(selector).evaluateAll((items) => 
   visible: items.filter((item) => item.checkVisibility() && item.getBoundingClientRect().width > 0).length,
 }));
 
-async function check(name, url, { act, hidden, shown }) {
+async function check(name, url, { act, width = 1500, hidden, shown }) {
   const page = await context.newPage();
+  await page.setViewportSize({ width, height: 900 });
   const lines = [];
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
@@ -59,6 +60,7 @@ const allowed = ':is([href="/"], [href="/feed/subscriptions"])';
 const guideHidden = [`ytd-guide-entry-renderer:not(:has(> a${allowed}))`, 'ytd-guide-renderer > #footer'];
 const guideShown = ['ytd-guide-entry-renderer > a[href="/"]', 'ytd-guide-entry-renderer > a[href="/feed/subscriptions"]'];
 
+// In two rounds: loading every page at once is too slow on small machines.
 const results = await Promise.all([
   check('home', 'https://www.youtube.com/', {
     hidden: ['ytd-browse[page-subtype="home"] ytd-rich-grid-renderer', ...guideHidden],
@@ -75,6 +77,13 @@ const results = await Promise.all([
     hidden: [`ytd-mini-guide-entry-renderer:not(:has(> a${allowed}))`],
     shown: ['ytd-mini-guide-entry-renderer > a[href="/"]', 'ytd-mini-guide-entry-renderer > a[href="/feed/subscriptions"]', 'ytd-video-renderer'],
   }),
+]);
+results.push(...await Promise.all([
+  check('narrow-playlist', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLlaN88a7y2_plecYoJxvRFTLHVbIVAOoc', {
+    width: 800,
+    hidden: ['#below ytd-playlist-panel-video-renderer', '#below #related', '#below #panels', '#below #chat-container'],
+    shown: ['#movie_player video', 'ytd-watch-metadata'],
+  }),
   check('end-cards', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', {
     act: seek(9, '.ytp-ce-element-show'),
     hidden: ['.ytp-ce-element-show', 'ytd-watch-flexy #secondary', 'ytd-watch-flexy #related ytd-item-section-renderer'],
@@ -85,7 +94,7 @@ const results = await Promise.all([
     hidden: ['.ytp-autonav-endscreen-upnext-container', '.ytp-autonav-endscreen-upnext-play-button', '.html5-endscreen', '.ytp-fullscreen-grid'],
     shown: ['.ytp-autonav-endscreen-upnext-cancel-button'],
   }),
-]);
+]));
 await context.close();
 
 let failed = 0;

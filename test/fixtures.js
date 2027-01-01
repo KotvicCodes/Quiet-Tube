@@ -47,4 +47,15 @@ export const pages = {
       <div id="related" data-t="related">Related</div>
     </div>
   </ytd-watch-flexy>`),
+  // In a narrow window YouTube moves the sidebar's contents below the video.
+  '/watch-narrow': page(`<ytd-watch-flexy>
+    <div id="primary"><video data-t="player" width="100" height="50"></video><div id="below">
+      <div data-t="description and comments">Text</div>
+      <div id="panels"><div data-t="transcript">Transcript</div></div>
+      <div id="chat-container"><div data-t="live chat">Chat</div></div>
+      <ytd-playlist-panel-renderer id="playlist" data-t="playlist">List</ytd-playlist-panel-renderer>
+      <div id="related" data-t="related">Related</div>
+    </div></div>
+    <div id="secondary"></div>
+  </ytd-watch-flexy>`),
 };

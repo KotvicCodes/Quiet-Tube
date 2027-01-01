@@ -32,8 +32,10 @@ html:not([qt-show-recommended]) .ytp-fullscreen-grid {
   display: none !important;
 }
 
-/* Whole video sidebar: recommendations, playlist, live chat, transcript */
-html:not([qt-show-sidebar]) ytd-watch-flexy #secondary {
+/* Whole video sidebar: recommendations, playlist, live chat, transcript.
+   In a narrow window YouTube moves these below the video, so they are also matched there. */
+html:not([qt-show-sidebar]) ytd-watch-flexy #secondary,
+html:not([qt-show-sidebar]) ytd-watch-flexy #below > :is(#related, #panels, #chat-container, ytd-playlist-panel-renderer) {
   display: none !important;
 }
 
