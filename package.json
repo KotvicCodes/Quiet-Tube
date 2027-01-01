@@ -1,0 +1,21 @@
+{
+  "name": "quiet-tube",
+  "version": "0.1.0",
+  "description": "Browser extension that hides YouTube's home feed, recommendations, sidebars and end screens",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
+    "lint": "npx --yes web-ext@10.10.0 lint --source-dir extension --no-config-discovery",
+    "test": "PLAYWRIGHT_BROWSERS_PATH=0 node --test test/*.test.js",
+    "test:live": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/live-check.js",
+    "package": "npx --yes web-ext@10.10.0 build --source-dir extension --artifacts-dir build --overwrite-dest --no-config-discovery"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
