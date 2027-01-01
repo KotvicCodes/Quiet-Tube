@@ -1,0 +1,48 @@
+/* Each block is active unless <html> has the matching qt-show-* attribute.
+   Selectors use element names, ids and link targets, never visible text, so they
+   work in every YouTube language. */
+
+/* Home feed: the page stays, its contents go */
+html:not([qt-show-home]) ytd-browse[page-subtype="home"] > *,
+html:not([qt-show-home]) #home-page-skeleton {
+  display: none !important;
+}
+
+/* Left sidebar, full and mini: keep only Home and Subscriptions */
+html:not([qt-show-guide]) ytd-guide-entry-renderer:not(:has(> a:is([href="/"], [href="/feed/subscriptions"]))),
+html:not([qt-show-guide]) ytd-mini-guide-entry-renderer:not(:has(> a:is([href="/"], [href="/feed/subscriptions"]))),
+html:not([qt-show-guide]) ytd-guide-renderer #sections > :not(:has(a:is([href="/"], [href="/feed/subscriptions"]))),
+html:not([qt-show-guide]) ytd-guide-collapsible-section-entry-renderer:not(:has(a[href="/feed/subscriptions"])),
+html:not([qt-show-guide]) ytd-guide-collapsible-section-entry-renderer #section-items,
+html:not([qt-show-guide]) ytd-guide-collapsible-entry-renderer,
+html:not([qt-show-guide]) ytd-guide-section-renderer > h3,
+html:not([qt-show-guide]) ytd-guide-renderer > #footer {
+  display: none !important;
+}
+
+html:not([qt-show-guide]) ytd-guide-section-renderer,
+html:not([qt-show-guide]) ytd-guide-collapsible-section-entry-renderer {
+  border: 0 !important;
+}
+
+/* Recommended videos: beside or below the video, and in the fullscreen grid */
+html:not([qt-show-recommended]) ytd-watch-flexy #related,
+html:not([qt-show-recommended]) ytd-watch-next-secondary-results-renderer,
+html:not([qt-show-recommended]) .ytp-fullscreen-grid {
+  display: none !important;
+}
+
+/* Whole video sidebar: recommendations, playlist, live chat, transcript */
+html:not([qt-show-sidebar]) ytd-watch-flexy #secondary {
+  display: none !important;
+}
+
+/* End screen: video wall, creator cards and the "Up next" suggestion.
+   The autoplay Cancel button stays, so the next video never starts unannounced. */
+html:not([qt-show-endscreen]) .html5-endscreen,
+html:not([qt-show-endscreen]) .ytp-ce-element,
+html:not([qt-show-endscreen]) .ytp-ce-hide-button-container,
+html:not([qt-show-endscreen]) .ytp-autonav-endscreen-upnext-container,
+html:not([qt-show-endscreen]) .ytp-autonav-endscreen-upnext-play-button {
+  display: none !important;
+}
